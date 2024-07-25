@@ -1,0 +1,2 @@
+## .PSS File Cutscenes
+Have not found a way to edit and encode the cutscenes yet. Possible solution lies within using an old version of TMPGEnc with PSS.cmf config file (included in misc folder in this repository).

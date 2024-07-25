@@ -1,11 +1,20 @@
-### RACING BATTLE -C1 GRAND PRIX- Translation Pipeline
+## RACING BATTLE -C1 GRAND PRIX- Translation Pipeline
+Pipeline for translating the game RACING BATTLE -C1 GRAND PRIX- for the PlayStation 2.
 
-***
-The main goal of this repository is to allow 
-and explain easy text replacement for RBC1GP, 
-even for users that do not have
-reverse engineering or hex editing knowledge
+## Index
+1. [Introduction](#introduction)
 
-1. Getting started
-1. [Tools](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/wiki/Tools)
-1. TODO
+## Introduction
+This project aims to explain the process of replacing various text in RBC1GP.
+
+You will need basic computer skills but no experience in reverse engineering or hex editing is required.
+
+Basic knowledge of Japanese (at least reading Hiragana and Katakana) is recommended.
+
+Text in this game is split into these categories:
+* [String files with offsets (Menu text, BBS, Super Autobacs, Daily hint)]
+* [String files with fixed length (Rivals, Song names, Special Event info)]
+* [Text in the executable (Pause menu, BBS categories, "NEW GAME" on title screen)]
+* [Text in the textures (Buttons, Team boss names)]
+* [Text in the cutscenes (Quest mode intro, RP,SP,DP mode intros, etc.)](Cutscenes.md)
+

@@ -7,7 +7,7 @@ This section will explain the tools used in the translation process.
 
 ### GUT Archive Tool
 
-### Rival and Events Python Tool
+### Python RBC1GP String Editor
 
 ### Rainbow
 

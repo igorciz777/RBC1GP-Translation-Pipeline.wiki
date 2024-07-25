@@ -18,7 +18,7 @@ Known files of this type are:
 | `00000737.bin` | More menu buttons, memory card, car setting menu, etc. |
 ---
 
-These files are edited with ease using Cartographer and Atlas.
+These files are edited with ease using [Cartographer](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/wiki/Tools#cartographer) and [Atlas](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/wiki/Tools#atlas).
 An enviroment to find and replace the strings with these tools is already set up in the [c1gp_atlas_cart folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/c1gp_atlas_cart)
 
 Inside the `bin` folder are the files that contain the text. Each file has its own Cartographer script for text extraction, they are inside the `cartographer_scripts` folder.
@@ -48,7 +48,7 @@ Known files of this type are:
 | `00000225.bin` | Songs names (All in ASCII, unrelated to translation) |
 ---
 
-For rivals and events i developed a python tool that can easily allow you to edit the text. The tool is inside the #TODO
+For rivals and events i developed a [python tool](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/wiki/Tools#python-rbc1gp-string-editor) that can easily allow you to edit the text. The tool is inside the [RBC1GP String Editor folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/RBC1GP-String-Editor)
 
 ### Game executable
 The game executable contains text that is not in the string files. This text is hardcoded in small lengths and doesn't allow much space for translation.
@@ -64,7 +64,7 @@ I've had no issues replacing pause menu, new game, assists and results (although
 
 To edit the text in the executable you will need to use a hex editor. I recommend ImHex as it allows to use a custom encoding table. You can find the encoding table (gnk_table.tbl) in the in [misc folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/misc)).
 
-To find the text you can use my [python tool](#TODO) to change text into encoded hex and then use the search function in the hex editor.
+To find the text you can use my [python tool](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/wiki/Tools#python-rbc1gp-string-editor) to change text into encoded hex and then use the search function in the hex editor.
 
 Remember that every string needs FFFF at the end.
 

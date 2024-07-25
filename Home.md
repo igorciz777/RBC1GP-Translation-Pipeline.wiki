@@ -21,4 +21,4 @@ Each file type and how to edit them is explained at [Files](https://github.com/i
 
 
 ### Encoding
-The game uses a custom Japanese encoding based on the EUC-JP encoding. The game uses a 2-byte per character encoding. More details are in gnk_table.xlsx file inside the [misc folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/misc)
+The game uses a custom Japanese encoding based on the EUC-JP encoding. Each character is 2 bytes, starting at 0x0000 for the character 0. More details are in gnk_table.xlsx file inside the [misc folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/misc)

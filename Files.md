@@ -145,7 +145,36 @@ To edit textures you can use tools such as Rainbow, TIM2 Photoshop plugin, Optix
 
 I will personally use Rainbow and Photoshop to edit the textures.
 
-#TODO
+### Translation example
+In this example i will edit the texture for the text `キャンバー角` (Camber angle) in the car setting alignment options:
+
+![15](https://github.com/user-attachments/assets/2d480ebb-0ab5-40c9-bcd1-c492a443f511)
+
+To find the texture i scan through every .tm2 file GUT Archive Tool outputted using Rainbow
+
+![16](https://github.com/user-attachments/assets/71b86168-641e-48b6-9079-aea651e69573)
+
+I found the file i wanted, `760.tm2`. Using Rainbow i export it into a folder and open the file i want to edit
+
+![17](https://github.com/user-attachments/assets/b4eb3917-2a7a-451f-80e7-ff1f8b381de3)
+
+You will need basic image editing skills, these textures need to be edited using alpha masks but as you will see later im no expert myself and there are still many issues coming up using this method
+
+![18](https://github.com/user-attachments/assets/a7d1c6f9-da35-4c33-998d-9664d2bd6caa)
+![19](https://github.com/user-attachments/assets/e726e582-e391-42d9-b606-664dd3041606)
+![20](https://github.com/user-attachments/assets/7f386f24-5163-4644-9686-fc2ae0c75775)
+
+Now i import the .xml back into Rainbow and save the .tm2 file
+
+![21](https://github.com/user-attachments/assets/9367922e-4c06-48e2-bcb2-b7fb3f587ef2)
+
+After that i reinsert it with GUT Archive Tool and use ImgBurn to repack the ISO
+
+![22](https://github.com/user-attachments/assets/724119d2-67ae-4523-80b3-eb42814e1dd4)
+
+As you can see the results are not that great, the transparency is messed up and i overestimated the length of the text, resulting in it being cut-off.
+This is so far the best way i found to edit and replace the textures, PCSX2 texture dumper and replacer might show better results but i want the changes to be permanent withing the game disk, so that it can be enjoyed on real hardware.
+
 
 ## .PSS File Cutscenes
 Have not found a way to edit and encode the cutscenes yet. Possible solution lies within using an old version of TMPGEnc with PSS.cmf config file (included in [misc folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/misc)).

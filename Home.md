@@ -37,7 +37,7 @@ To make more text fit and make it more natural looking i recommend a value betwe
 
 Now that place in the memory is actually RAM, which means its not a global in the executable but something that gets set during game loading.
 
-I found the function responsible for it, you need to modify the number here to make the change pernament:
+I found the function responsible for it, you need to modify the number here to make the change permanent:
 
 - Hex editor:
 

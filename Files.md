@@ -134,7 +134,7 @@ I've had no issues replacing pause menu, new game, assists and results (although
 
 To edit the text in the executable you will need to use a hex editor. I recommend ImHex as it allows to use a custom encoding table. You can find the encoding table (gnk_table.tbl) in the in [misc folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/misc)).
 
-To find the text you can use my [python tool](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/wiki/Tools#python-rbc1gp-string-editor) to change text into encoded hex and then use the search function in the hex editor.
+To find the text you can use my [python tool's](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/wiki/Tools#python-rbc1gp-string-editor) `Tools > Encode text` option to change text into encoded hex and then use the search function in the hex editor.
 
 Remember that every string needs FFFF at the end.
 

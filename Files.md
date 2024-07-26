@@ -118,7 +118,7 @@ Known files of this type are:
 | `00000212.bin` | Some sort of nicknames, have not found them ingame yet |
 | `00000225.bin` | Songs names (All in ASCII, unrelated to translation) |
 
-For rivals and events i developed a [python tool](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/wiki/Tools#python-rbc1gp-string-editor) that can easily allow you to edit the text. The tool is inside the [RBC1GP String Editor folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/RBC1GP-String-Editor)
+~~For rivals and events i developed a [python tool](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/wiki/Tools#python-rbc1gp-string-editor) that can easily allow you to edit the text. The tool is inside the [RBC1GP String Editor folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/RBC1GP-String-Editor)~~ Tool still in development, fixed strings are editable only with a hex editor for now.
 
 ## Game executable
 The game executable contains text that is not in the string files. This text is hardcoded in small lengths and doesn't allow much space for translation.

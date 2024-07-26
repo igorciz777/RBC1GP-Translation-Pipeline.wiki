@@ -178,4 +178,6 @@ This is so far the best way i found to edit and replace the textures, PCSX2 text
 
 
 ## .PSS File Cutscenes
-Have not found a way to edit and encode the cutscenes yet. Possible solution lies within using an old version of TMPGEnc with PSS.cmf config file (included in [misc folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/misc)).
+~~Have not found a way to edit and encode the cutscenes yet. Possible solution lies within using an old version of TMPGEnc with PSS.cmf config file (included in [misc folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/misc)).~~
+
+Most likely impossible, the .pss format is too proprietary and i couldn't find anything on the web related to encoding edited videos back into any game.

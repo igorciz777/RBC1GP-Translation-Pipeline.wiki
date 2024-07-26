@@ -174,7 +174,9 @@ After that i reinsert it with GUT Archive Tool and use ImgBurn to repack the ISO
 ![22](https://github.com/user-attachments/assets/724119d2-67ae-4523-80b3-eb42814e1dd4)
 
 As you can see the results are not that great, the transparency is messed up and i overestimated the length of the text, resulting in it being cut-off.
-This is so far the best way i found to edit and replace the textures, PCSX2 texture dumper and replacer might show better results but i want the changes to be permanent withing the game disk, so that it can be enjoyed on real hardware.
+This is so far the best way i found to edit and replace the textures.
+
+PCSX2 texture dumper and replacer might show better results but it won't allow to get the changes on real hardware.
 
 
 ## .PSS File Cutscenes

@@ -22,3 +22,29 @@ Each file type and how to edit them is explained at [Files](https://github.com/i
 
 ### Encoding
 The game uses a custom Japanese encoding based on the EUC-JP encoding. Each character is 2 bytes, starting at 0x0000 for the character 0. More details are in gnk_table.xlsx file inside the [misc folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/misc)
+
+
+### String spacing width patch (Patched executable with this mod is available in releases)
+In the executable, there is a 4-byte integer that controls the spacing between alphanumeric letters that are a part of the custom encoding. It does not control spacing for ASCII encoding.
+
+The default value for it is `0x0000000A`, or `10` in decimal.
+
+![11](https://github.com/user-attachments/assets/59b56c4a-4d19-4c3a-89e2-910349d45dc7)
+
+To make more text fit and make it more natural looking i recommend a value between 0x07 - 0x09
+
+![12](https://github.com/user-attachments/assets/e110b85b-7312-4ab0-ad83-4d64f8c669a7)
+
+Now that place in the memory is actually RAM, which means its not a global in the executable but something that gets set during game loading.
+
+I found the function responsible for it, you need to modify the number here to make the change pernament:
+
+- Hex editor:
+
+![14](https://github.com/user-attachments/assets/afeca6e8-72af-4890-be66-8a97cb358681)
+
+
+- Ghidra:
+
+![13](https://github.com/user-attachments/assets/d246443e-afcb-4ea2-af6a-6b1335602e2d)
+

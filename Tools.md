@@ -1,6 +1,7 @@
 ## Tools
 This section will explain the tools used in the translation process.
-work in progress
+
+**work in progress**
 
 ### Cartographer
 

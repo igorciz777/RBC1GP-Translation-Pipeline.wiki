@@ -1,12 +1,11 @@
-## Files
+# Files
 This page will explain the different types of files that contain text in RBC1GP and how to edit them.
 
-### .bin String files with offsets
+## .bin String files with offsets
 These files contain text with offsets that point to where the text is located in the file. The text is usually in Japanese and is followed by FFFF bytes at the end. The offsets are in hexadecimal and are usually 4 bytes long.
 
 Known files of this type are:
 
----
 | File | Description |
 | ---- | ----------- |
 | `00000224.bin` | Super Autobacs text |
@@ -16,7 +15,6 @@ Known files of this type are:
 | `00000230.bin` | Daily TOPICS text |
 | `00000231.bin` | BBS text |
 | `00000737.bin` | More menu buttons, memory card, car setting menu, etc. |
----
 
 These files are edited with ease using [Cartographer](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/wiki/Tools#cartographer) and [Atlas](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/wiki/Tools#atlas).
 An enviroment to find and replace the strings with these tools is already set up in the [c1gp_atlas_cart folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/c1gp_atlas_cart)
@@ -31,26 +29,98 @@ Remember that every string needs the <END> tag at the end, this is represented b
 
 I recommend copying one command from `atlas.bat` to only run it for the file you changed, since this way its easier to check for errors.
 
-#### Warning!
+***
+
+### Warning!
 The game has no regular ASCII special symbols (!,?,+,-, etc.) in the non-ascii encoding. You need to use the Japanese symbols, e.g. 、 for comma, ． for period, ？ for question mark, etc.
 
-### .bin String files with fixed length
+***
+
+### Translation example
+In this example i will start from scratch, with untouched .bin text files.
+I will use VS Code to view and edit the text.
+
+- The first step is getting the .bin files (**SKIP TO STEP 4 IF YOU'RE GOING TO USE MY SEMI-TRANSLATED FILES AVAILABLE IN THIS REPO**)
+
+Use GUT Archive Tool to extract your game files:
+![1](https://github.com/user-attachments/assets/18b4cf77-48cb-4d6f-83b7-2c48939f381b)
+
+Now in your output folder you need to find the files from the table above and copy them to `c1gp_atlas_cart\bin\`
+![2](https://github.com/user-attachments/assets/a9fc0a05-40a0-4325-ab81-735f6207da36)
+
+
+- The second step is extracting the text from .bin files using Cartographer.
+
+Simply run `cartographer.bat`
+
+If everything was done correctly, your `c1gp_atlas_cart\out` folder should be filled with strings and their defined pointers.
+
+Example `228.txt`:
+
+![3](https://github.com/user-attachments/assets/833e91f6-221d-4978-894f-c093beae4ef2)
+
+- The third step is to add Atlas related commands
+
+Atlas commands are found in `c1gp_atlas_cart\add_to_out.txt`. Look up the file you want to modify and copy paste the contents on top of your chosen out file.
+Some files need different commands for specific blocks, you need to find where that block begins in the out file and add them there too!!!
+
+Example `228.txt`:
+
+![4](https://github.com/user-attachments/assets/eb3f7d8a-db9b-4f43-9aa9-da2fb6b5d11d)
+![5](https://github.com/user-attachments/assets/54ce1203-300a-45ed-8cc2-08b2a65c695b)
+
+- The fourth step is editing the text
+
+Let's find the text we want to edit using the `Find in Files` option in VS Code
+
+First of all find the text ingame that you want to edit. Let's say we want to edit `チューニングショップ`(Tuning shop) inside the main menu:
+
+![6](https://github.com/user-attachments/assets/22fa47c5-31c1-4fb9-869d-320004602de1)
+
+Search for it inside your text editor. Thanks to the files table above we know, that menu buttons reside in file `228.txt`
+
+![7](https://github.com/user-attachments/assets/bb945ea3-c0f3-401d-97ce-de6d0a4d99b8)
+
+There is a huge amount of repeated strings in this game, i advise replacing all of the repeated instances if they are within the same file:
+
+![8](https://github.com/user-attachments/assets/f3e83dde-869c-487a-aabb-aabaed602a0b)
+
+After the changes save your .txt file.
+
+- The fifth step is reinserting the text back using Atlas
+
+You can either run `atlas.bat` to reinsert every file or just run the command for the file you're interested in, in this case:
+
+`.\ext\Atlas.exe -d stdout .\bin\00000228.bin .\out\228.txt`
+
+The commandline prints out every step of the process, check at the bottom if any errors happened. The most common cause for an error is using a character that doesn't exist within the tbl file, for example ASCII special characters like the comma. As mentioned above, use the Japanese equivalents.
+
+Now the changes are saved into `c1gp_atlas_cart\0000000228.bin`. Reinsert that file into `BUILD.DAT` using GUT Archive Tool, i pasted it into a new `in` folder:
+
+![9](https://github.com/user-attachments/assets/6fe8d66f-8bc1-445a-b3d5-cd63caa75b8f)
+
+Rebuild the ISO with ImgBurn and check if your changes are working correctly:
+
+![10](https://github.com/user-attachments/assets/16275248-9a38-40d9-a2af-88b0a6eb8d15)
+
+
+***
+
+## .bin String files with fixed length
 These files contain text with a fixed length. The text is usually in Japanese and is followed by　FFFF bytes at the end.
 
 Known files of this type are:
 
----
 | File | Description |
 | ---- | ----------- |
 | `00000210.bin` | Rival data (their profile bio, dialog) |
 | `00000211.bin` | Special Events data (Name of the event, requirements, pay) |
 | `00000212.bin` | Some sort of nicknames, have not found them ingame yet |
 | `00000225.bin` | Songs names (All in ASCII, unrelated to translation) |
----
 
 For rivals and events i developed a [python tool](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/wiki/Tools#python-rbc1gp-string-editor) that can easily allow you to edit the text. The tool is inside the [RBC1GP String Editor folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/RBC1GP-String-Editor)
 
-### Game executable
+## Game executable
 The game executable contains text that is not in the string files. This text is hardcoded in small lengths and doesn't allow much space for translation.
 
 Known text in the executable:
@@ -68,7 +138,7 @@ To find the text you can use my [python tool](https://github.com/igorciz777/RBC1
 
 Remember that every string needs FFFF at the end.
 
-### .tm2 TIM2 textures
+## .tm2 TIM2 textures
 These files contain text that is in the textures.
 
 To edit textures you can use tools such as Rainbow, TIM2 Photoshop plugin, Optix iMageStudio or any other tool that im not aware of.
@@ -77,5 +147,5 @@ I will personally use Rainbow and Photoshop to edit the textures.
 
 #TODO
 
-### .PSS File Cutscenes
+## .PSS File Cutscenes
 Have not found a way to edit and encode the cutscenes yet. Possible solution lies within using an old version of TMPGEnc with PSS.cmf config file (included in [misc folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/misc)).

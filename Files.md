@@ -130,14 +130,22 @@ Known text in the executable:
 * "new game" on title screen
 * "select assists" during new game setup
 * results after event
+* track names in challenge mode
+* few other random strings
 
-I've had no issues replacing pause menu, new game, assists and results (although with some creative approaches due to length limitations) but BBS categories caused a mess, thought it crashed but after a minute the screen went from black to the BBS section but the text was all messed up, either missing or repeated at wrong places. Might need to be more carefull with modifiyng the length of the text.
+Despite most of these strings having free space (0x0000) after them, they are a hit or miss when it comes to resizing.
 
-To edit the text in the executable you will need to use a hex editor. I recommend ImHex as it allows to use a custom encoding table. You can find the encoding table (gnk_table.tbl) in the in [misc folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/misc)).
+One way to check if the string is as long as possible in its original form is through Ghidra. Find decompiled code that is a loop after a reference to the pointer of the text. The amount of loop iterations is the max string length. Sometimes the value is editable, as i expanded EVENT text in BBS categories by one character (the original イベント is only 4 characters)
 
-To find the text you can use my [python tool's](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/wiki/Tools#python-rbc1gp-string-editor) `Tools > Encode text` option to change text into encoded hex and then use the search function in the hex editor.
+Sometimes text is read in a block (like track names) and that allows us to move the FFFF termination further into the empty (0000) spaces
 
-Remember that every string needs FFFF at the end.
+To keep the executable unmodified for compatibility, all changes are made inside the [pnach](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/pnach) file
+
+To edit the text you will need to change it word by word (32bit little endian). More about how the text is encoded can be found in the [misc folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/misc).
+
+To find the text in a debugger or the file itself you can use my [python tool's](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/wiki/Tools#python-rbc1gp-string-editor) `Tools > Encode text` option to change text into encoded hex and then use the search function.
+
+Remember that every string needs FFFF at the end!
 
 ## .tm2 TIM2 textures
 These files contain text that is in the textures.

@@ -13,6 +13,8 @@ This section will explain the tools used in the translation process.
 
 ### Rainbow
 
-### TMPGEnc
+### PSS Plex
+
+### ffmpeg
 
 ### ImHex

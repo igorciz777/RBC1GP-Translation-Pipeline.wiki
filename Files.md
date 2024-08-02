@@ -256,6 +256,11 @@ Now we convert the video to mpeg2 using the ffmpeg command written at the start 
 
 `ffmpeg -i .\08_ttr_01.mp4 -c:v mpeg2video -profile:v main -level:v 8 -b:v 8000k -bufsize 1835k -maxrate 8000k -minrate 8000k -color_range tv -colorspace smpte170m -color_trc smpte170m -color_primaries smpte170m -field_order progressive -y .\output.m2v`
 
+You can use ffprobe (included with ffmpeg) to compare the original with our converted video. As you can see they are almost identical:
+
+![t14](https://github.com/user-attachments/assets/cc724e66-d91d-41d0-b8bf-ac7d8ff49045)
+
+
 Now we go back to PSS Plex to multiplex the video
 
 ![t13](https://github.com/user-attachments/assets/bac7175f-ad61-49ef-bb1c-99461837af9d)

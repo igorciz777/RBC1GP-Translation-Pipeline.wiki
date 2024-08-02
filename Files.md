@@ -121,6 +121,8 @@ Known files of this type are:
 ~~For rivals and events i developed a [python tool](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/wiki/Tools#python-rbc1gp-string-editor) that can easily allow you to edit the text. The tool is inside the [RBC1GP String Editor folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/RBC1GP-String-Editor)~~
 Tool still in development, fixed strings are editable only with a hex editor for now. Use ImHex with rival and event struct pattern files inside the [misc folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/misc) to make it easier. Also refer to `rival_struct.jpg` to get the basic idea of how it works
 
+---
+
 ## Game executable
 The game executable contains text that is not in the string files. This text is hardcoded in small lengths and doesn't allow much space for translation.
 
@@ -146,6 +148,8 @@ To edit the text you will need to change it word by word (32bit little endian). 
 To find the text in a debugger or the file itself you can use my [python tool's](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/wiki/Tools#python-rbc1gp-string-editor) `Tools > Encode text` option to change text into encoded hex and then use the search function.
 
 Remember that every string needs FFFF at the end!
+
+---
 
 ## .tm2 TIM2 textures
 These files contain text that is in the textures.
@@ -186,8 +190,80 @@ This is so far the best way i found to edit and replace the textures.
 
 PCSX2 texture dumper and replacer might show better results but it won't allow to get the changes on real hardware.
 
+---
 
 ## .PSS File Cutscenes
-~~Have not found a way to edit and encode the cutscenes yet. Possible solution lies within using an old version of TMPGEnc with PSS.cmf config file (included in [misc folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/misc)).~~
+There is a lot of japanese text in the cutscenes, mostly in the tutorial files
 
-Most likely impossible, the .pss format is too proprietary and i couldn't find anything on the web related to encoding edited videos back into any game.
+Unlike the other files, the videos are not inside `BUILD.DAT` but are placed inside the `MOV` folder without any encryption/compression
+
+To edit the cutscenes you will need:
+- [PSS Plex](https://www.zophar.net/utilities/ps2util/pss-plex.html) to demultiplex and multiplex the pss video (extract the video and audio stream and then reconstruct it)
+- Your video editor of choice, capable of saving the video in its original 10:7 aspect ratio
+- [ffmpeg](https://www.ffmpeg.org/) to convert it to the compatible mpeg2video encoder with correct settings
+
+- ffmpeg command to convert a video to a mpeg2 video with proper encoding settings:
+
+`ffmpeg -i <INPUT FILE> -c:v mpeg2video -profile:v main -level:v 8 -b:v 8000k -bufsize 1835k -maxrate 8000k -minrate 8000k -color_range tv -colorspace smpte170m -color_trc smpte170m -color_primaries smpte170m -field_order progressive -y <OUTPUT.m2v>`
+
+- ffprobe command to check file encoding settings (useful to compare if our output is the same as the original)
+
+`ffprobe -v quiet -print_format json -show_format -show_streams -print_format json <INPUT FILE>`
+
+### Translation example
+In this example i will edit the first tutorial video, named `08_TTR01.PSS`
+
+First, demultiplex the file with PSS Flex to get the video stream file.
+
+![t7](https://github.com/user-attachments/assets/095e1c4a-273d-4cc9-a6c1-0f40a7fb3f4f)
+
+_you can tell this software is ancient, that's what i call 「UI WITH SOUL」_
+
+
+Open the extracted `.m2v` video file with the editor of your choice. I will use Vegas Pro.
+
+Here are two ways you can approach the translation
+
+- Reconstruct the text effects
+
+![t1-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/23f2ee0e-81d6-4e2d-a05d-45b0ecea52d0)
+
+- Lazy subtitles
+
+![t2-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/5ecc1124-e78e-426d-9d2a-db5b16929b82)
+
+I think the ultimate goal is the first option, but not every video has a nice static background behind the text, for example:
+
+![t8](https://github.com/user-attachments/assets/6d8a01d0-70f6-415f-8ae1-1f8c4a63b4f2)
+
+After you're done editing, render the video with high enough quality to not lose any detail
+
+In this step we could render the video straight back to mpeg2, but i've had issues to do that with Vegas Pro. It didn't allow me to keep the original aspect ratio (10:7) and always rendered the video in 4:3, causing black bars to appear on top and bottom
+
+This is why i will render the video as H264 (it allows me to save it in 10:7) and then convert it back to mpeg2 with ffmpeg (this is recommended as ffmpeg allows great control in encoding settings)
+
+Here are the settings i have rendered the video with (20 000 000 bitrate is probably overkill, but better to be safe):
+
+![t9](https://github.com/user-attachments/assets/c8e3e592-4d39-4baf-bec0-5fd993f633f8)
+![t10](https://github.com/user-attachments/assets/9d80029f-afbe-457f-bea4-c8f8d655236d)
+![t11](https://github.com/user-attachments/assets/b56aa168-e389-4457-8263-ee0be1b3e2c7)
+
+Check if the video kept its original aspect ratio by seeing if any black bars appeared
+
+![t12](https://github.com/user-attachments/assets/2540d850-db5a-4956-b0f9-a41604cf906c)
+
+Now we convert the video to mpeg2 using the ffmpeg command written at the start of this section, in this case it will look like this:
+
+`ffmpeg -i .\08_ttr_01.mp4 -c:v mpeg2video -profile:v main -level:v 8 -b:v 8000k -bufsize 1835k -maxrate 8000k -minrate 8000k -color_range tv -colorspace smpte170m -color_trc smpte170m -color_primaries smpte170m -field_order progressive -y .\output.m2v`
+
+Now we go back to PSS Plex to multiplex the video
+
+![t13](https://github.com/user-attachments/assets/bac7175f-ad61-49ef-bb1c-99461837af9d)
+
+We can replace the cutscene at `<extracted game folder>\MOV\MV1\` with our new one constructed by PSS Plex and rebuild the game with ImgBurn to test our changes
+
+As you can see, it works perfectly fine:
+
+![t3-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/9da0b6ad-bf55-4ce8-902d-b2350f473b0d)
+
+---

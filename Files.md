@@ -193,6 +193,10 @@ PCSX2 texture dumper and replacer might show better results but it won't allow t
 ---
 
 ## .PSS File Cutscenes
+> [!WARNING]  
+> There is a bug, when you go through the entire modified cutscene without skipping
+> the screen will turn black and game will go unresponsive. Trying to find a fix!!
+
 There is a lot of japanese text in the cutscenes, mostly in the tutorial files
 
 Unlike the other files, the videos are not inside `BUILD.DAT` but are placed inside the `MOV` folder without any encryption/compression

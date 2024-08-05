@@ -156,7 +156,14 @@ These files contain text that is in the textures.
 
 To edit textures you can use tools such as Rainbow, TIM2 Photoshop plugin, Optix iMageStudio or any other tool that im not aware of.
 
-I will personally use Rainbow and Photoshop to edit the textures.
+Textures with japanese text (documentation in process, there are not ALL! only found so far) :
+
+| File | Description |
+| ---- | ----------- |
+| `00000760.tm2` | SETTING adjustments, even though the file has text for every adjustment, only TOE and CAMBER is used from this one |
+| `00000852.tm2` | startup text, warnings and copyright blah blah |
+| `00000879.tm2` | INFORMATION textures, has driver data profile 1 and 2 buttons |
+
 
 ### Translation example
 In this example i will edit the texture for the text `キャンバー角` (Camber angle) in the car setting alignment options:

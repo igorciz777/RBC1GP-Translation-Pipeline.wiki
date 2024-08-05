@@ -156,7 +156,7 @@ These files contain text that is in the textures.
 
 To edit textures you can use tools such as Rainbow, TIM2 Photoshop plugin, Optix iMageStudio or any other tool that im not aware of.
 
-Textures with japanese text (documentation in process, there are not ALL! only found so far) :
+Textures with japanese text (documentation in process, these are not ALL of them, only found so far) :
 
 | File | Description |
 | ---- | ----------- |

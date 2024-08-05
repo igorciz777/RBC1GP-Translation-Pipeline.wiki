@@ -161,6 +161,10 @@ Textures with japanese text (documentation in process, there are not ALL! only f
 | File | Description |
 | ---- | ----------- |
 | `00000760.tm2` | SETTING adjustments, even though the file has text for every adjustment, only TOE and CAMBER is used from this one |
+| `00000762.tm2` | same texture as 760, used for other adjustments |
+| `00000766.tm2` | same texture as 760, used for other adjustments |
+| `00000768.tm2` | same texture as 760, used for other adjustments |
+| `00000772.tm2` | same texture as 760, used for other adjustments |
 | `00000852.tm2` | startup text, warnings and copyright blah blah |
 | `00000879.tm2` | INFORMATION textures, has driver data profile 1 and 2 buttons |
 

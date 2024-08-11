@@ -298,4 +298,5 @@ As you can see, it works fine:
 ![t3-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/9da0b6ad-bf55-4ce8-902d-b2350f473b0d)
 
 Be sure to sit through the entire cutscene to see if the game ends it correctly instead of going into an infinite loop!
+
 ---

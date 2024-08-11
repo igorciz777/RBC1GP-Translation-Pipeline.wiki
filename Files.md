@@ -204,10 +204,6 @@ PCSX2 texture dumper and replacer might show better results but it won't allow t
 ---
 
 ## .PSS File Cutscenes
-> [!WARNING]  
-> There is a bug, when you go through the entire modified cutscene without skipping
-> the screen will turn black and game will go unresponsive. Trying to find a fix!!
-
 There is a lot of japanese text in the cutscenes, mostly in the tutorial files
 
 Unlike the other files, the videos are not inside `BUILD.DAT` but are placed inside the `MOV` folder without any encryption/compression
@@ -275,6 +271,21 @@ You can use ffprobe (included with ffmpeg) to compare the original with our conv
 
 ![t14](https://github.com/user-attachments/assets/cc724e66-d91d-41d0-b8bf-ac7d8ff49045)
 
+**Important** In order to stop the game from crashing after playing the cutscene to the end, we need to match the file size of the original .m2v and add two missing bytes. If your modified file is bigger in size after converting it with ffmpeg, try to reduce its duration by few miliseconds, using the `-t` parameter in ffmpeg
+
+Open both the unmodified and modified .m2v files in a hex editor of your choice and scroll to the bottom of both files.
+
+![t16](https://github.com/user-attachments/assets/925f3e0e-40b1-4c60-a261-2d39ee673470)
+![t15](https://github.com/user-attachments/assets/983bc81d-ab0a-47ce-a7e6-26e58e07e508)
+
+As you can see, the original .m2v file is bigger in size and has two bytes at the bottom `01 B7`
+
+Resize the modified file to the same exact size and add the `01 B7` at the end (quick way to get the original's size is to copy the last byte as address and add +1 to it)
+
+![t17](https://github.com/user-attachments/assets/8f4b385d-82e2-4079-92c4-129e43ee5fa8)
+![t18](https://github.com/user-attachments/assets/8a64d025-6600-472f-8aa4-b7932791cfc7)
+
+Save the file after these changes.
 
 Now we go back to PSS Plex to multiplex the video
 
@@ -282,8 +293,9 @@ Now we go back to PSS Plex to multiplex the video
 
 We can replace the cutscene at `<extracted game folder>\MOV\MV1\` with our new one constructed by PSS Plex and rebuild the game with ImgBurn to test our changes
 
-As you can see, it works perfectly fine:
+As you can see, it works fine:
 
 ![t3-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/9da0b6ad-bf55-4ce8-902d-b2350f473b0d)
 
+Be sure to sit through the entire cutscene to see if the game ends it correctly instead of going into an infinite loop!
 ---

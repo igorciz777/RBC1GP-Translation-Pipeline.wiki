@@ -160,13 +160,48 @@ Textures with japanese text (documentation in process, these are not ALL of them
 
 | File | Description |
 | ---- | ----------- |
+| `00000693.tm2` | 'leading' and 'following' in two stage dp battle mode |
+| `00000735.tm2` | rival names during their introduction cutscene |
 | `00000760.tm2` | SETTING adjustments, even though the file has text for every adjustment, only TOE and CAMBER is used from this one |
 | `00000762.tm2` | same texture as 760, used for other adjustments |
+| `00000764.tm2` | same texture as 760, used for other adjustments |
 | `00000766.tm2` | same texture as 760, used for other adjustments |
 | `00000768.tm2` | same texture as 760, used for other adjustments |
+| `00000770.tm2` | same texture as 760, used for other adjustments |
 | `00000772.tm2` | same texture as 760, used for other adjustments |
+| `00000780.tm2` | 'replay theater' text |
+| `00000787.tm2` | different 'replay theater' text |
+| `00000792.tm2` | circuit names |
+| `00000847.tm2` | circuit names |
 | `00000852.tm2` | startup text, warnings and copyright blah blah |
+| `00000853.tm2` | main menu buttons |
+| `00000854.tm2` | main menu buttons |
+| `00000856.tm2` | 'default settings' text |
+| `00000857.tm2` | 'option' text |
+| `00000858.tm2` | 'FIELD#' text |
+| `00000859.tm2` | various menu text, circuit names etc |
+| `00000860.tm2` | same as 859 with small differences |
+| `00000861.tm2` | INFORMATION buttons |
+| `00000862.tm2` | names of items and special cars |
+| `00000863.tm2` | various stuff from different menus |
+| `00000865.tm2` | 'bind' icon for stickers menu |
+| `00000868.tm2` | 'body paint' text |
+| `00000869.tm2` | super autobacs related icons |
+| `00000870.tm2` | view rival/event info text |
+| `00000872.tm2` | meter placement menu text |
+| `00000873.tm2` | auto setting buttons |
+| `00000874.tm2` | circuit names AGAIN |
+| `00000875.tm2` | some kanji icon |
+| `00000878.tm2` | garage text |
 | `00000879.tm2` | INFORMATION textures, has driver data profile 1 and 2 buttons |
+| `00000880.tm2` | more INFORMATION textures |
+| `00000881.tm2` | MOVIE text |
+| `00000883.tm2` | main menu buttons again |
+| `00000884.tm2` | challenge and vs mode text |
+| `00000889.tm2` | replay theather text and circuit names.. again |
+| `00000891.tm2` | main menu buttons again and some other stuff from options menu |
+
+a bunch of repeated textures, definitely not pleasant to modify
 
 
 ### Translation example

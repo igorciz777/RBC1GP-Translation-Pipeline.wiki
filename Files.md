@@ -217,7 +217,7 @@ I found the file i wanted, `760.tm2`. Using Rainbow i export it into a folder an
 
 ![17](https://github.com/user-attachments/assets/b4eb3917-2a7a-451f-80e7-ff1f8b381de3)
 
-You will need basic image editing skills, these textures need to be edited using alpha masks but as you will see later im no expert myself and there are still many issues coming up using this method
+You will need basic image editing skills, these textures need to be edited using alpha masks due to differences in alpha range between regular pc (0-255) and the ps2 (0-128)
 
 ![18](https://github.com/user-attachments/assets/a7d1c6f9-da35-4c33-998d-9664d2bd6caa)
 ![19](https://github.com/user-attachments/assets/e726e582-e391-42d9-b606-664dd3041606)
@@ -225,16 +225,29 @@ You will need basic image editing skills, these textures need to be edited using
 
 Now i import the .xml back into Rainbow and save the .tm2 file
 
-![21](https://github.com/user-attachments/assets/9367922e-4c06-48e2-bcb2-b7fb3f587ef2)
+For some textures, saving the .tm2 with Rainbow and getting it back into the game is enough (for example `852.tm2` works fine that way)
 
-After that i reinsert it with GUT Archive Tool and use ImgBurn to repack the ISO
+In this case, the transparency gets messed up by rainbow for the rest of the textures in our file, causing ugly visual glitches
 
 ![22](https://github.com/user-attachments/assets/724119d2-67ae-4523-80b3-eb42814e1dd4)
 
-As you can see the results are not that great, the transparency is messed up and i overestimated the length of the text, resulting in it being cut-off.
-This is so far the best way i found to edit and replace the textures.
+To fix this you will need to manually replace picture data in the original file using a hex editor.
 
-PCSX2 texture dumper and replacer might show better results but it won't allow to get the changes on real hardware.
+Easiest way to do that is with ImHex and a `TM2.hexpat` pattern file developed for it, that is inside the [misc folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/misc).
+
+Open both the original and modified file and move to the location of the image you want to replace (you can tell which one it is by looking at current frame number in Rainbow)
+
+You can use the Pattern Data view in ImHex to instantly select the entire block of pictureData
+
+![t20](https://github.com/user-attachments/assets/babd6c46-a30b-46ba-8aa4-31498f24356e)
+
+Now copy the pictureData from the modified file to our original one (make a backup!) and save the file
+
+![t21](https://github.com/user-attachments/assets/44bd70ac-6875-40c2-afa0-f7b84086d667)
+
+Using this method, the result is much better
+
+![t22](https://github.com/user-attachments/assets/151c7fa9-9967-4b2e-a4d3-1de46bb28d88)
 
 ---
 

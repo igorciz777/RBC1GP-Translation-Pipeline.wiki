@@ -187,7 +187,7 @@ Textures with japanese text (documentation in process, these are not ALL of them
 | `00000865.tm2` | 'bind' icon for stickers menu |
 | `00000868.tm2` | 'body paint' text |
 | `00000869.tm2` | super autobacs related icons |
-| `00000870.tm2` | view rival/event info text |
+| `00000870.tm2` | view rival/event info text, also in 859 |
 | `00000872.tm2` | meter placement menu text |
 | `00000873.tm2` | auto setting buttons |
 | `00000874.tm2` | circuit names AGAIN |

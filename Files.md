@@ -183,7 +183,7 @@ Textures with japanese text (documentation in process, these are not ALL of them
 | `00000860.tm2` | same as 859 with small differences |
 | `00000861.tm2` | INFORMATION buttons |
 | `00000862.tm2` | names of items and special cars |
-| `00000863.tm2` | various stuff from different menus |
+| `00000863.tm2` | TUNING SHOP related textures |
 | `00000865.tm2` | 'bind' icon for stickers menu |
 | `00000868.tm2` | 'body paint' text |
 | `00000869.tm2` | super autobacs related icons |

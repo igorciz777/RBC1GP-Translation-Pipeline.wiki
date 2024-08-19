@@ -171,7 +171,7 @@ Textures with japanese text (documentation in process, these are not ALL of them
 | `00000772.tm2` | same texture as 760, used for other adjustments |
 | `00000780.tm2` | 'replay theater' text |
 | `00000787.tm2` | different 'replay theater' text, maybe unused |
-| `00000792.tm2` | circuit names |
+| `00000792.tm2` | circuit names, not sure if used |
 | `00000847.tm2` | circuit names |
 | `00000852.tm2` | startup text, warnings and copyright blah blah |
 | `00000853.tm2` | main menu buttons |

@@ -191,7 +191,7 @@ Textures with japanese text (documentation in process, these are not ALL of them
 | `00000872.tm2` | meter placement menu text |
 | `00000873.tm2` | auto setting buttons |
 | `00000874.tm2` | circuit names AGAIN |
-| `00000875.tm2` | some kanji icon |
+| `00000875.tm2` | GOODS LIST icons |
 | `00000878.tm2` | garage text |
 | `00000879.tm2` | INFORMATION textures, has driver data profile 1 and 2 buttons |
 | `00000880.tm2` | more INFORMATION textures |

@@ -256,6 +256,30 @@ There is a lot of japanese text in the cutscenes, mostly in the tutorial files
 
 Unlike the other files, the videos are not inside `BUILD.DAT` but are placed inside the `MOV` folder without any encryption/compression
 
+Cutscenes with japanese text
+
+| File | Description | Simple text background |
+| ---- | ----------- | ---------------------- |
+| `MV1/02_QUEST.PSS` | Quest Mode introduction | N |
+| `MV1/03_FLD01.PSS` | Field 1 introduction | N |
+| `MV1/03_FLD02.PSS` | Field 2 introduction | N |
+| `MV1/03_FLD03.PSS` | Field 3 introduction | N |
+| `MV1/07_PRG11.PSS` | 70% Rivals Beaten | Y |
+| `MV1/07_PRG12.PSS` | 80% Rivals Beaten | Y |
+| `MV1/07_PRG13.PSS` | 90% Rivals Beaten | Y |
+| `MV1/07_PRG14.PSS` | 100% Rivals Beaten | Y |
+| `MV1/07_PRG21.PSS` | 70% Wanderers Beaten | Y |
+| `MV1/07_PRG22.PSS` | 80% Wanderers Beaten | Y |
+| `MV1/07_PRG23.PSS` | 90% Wanderers Beaten | Y |
+| `MV1/07_PRG24.PSS` | 100% Wanderers Beaten | Y |
+| `MV1/08_TTR01.PSS` | Tutorial 1 | Y |
+| `MV1/08_TTR02.PSS` | Tutorial 2 | Y |
+| `MV1/08_TTR03.PSS` | Tutorial 3 | Y |
+| `MV1/08_TTR04.PSS` | Tutorial 4 | Y |
+| `MV1/08_TTR05.PSS` | Tutorial 5 | Y |
+| `MV1/PV.PSS` | Promotional video, pointless to translate | N |
+
+
 To edit the cutscenes you will need:
 - [PSS Plex](https://www.zophar.net/utilities/ps2util/pss-plex.html) to demultiplex and multiplex the pss video (extract the video and audio stream and then reconstruct it)
 - Your video editor of choice, capable of saving the video in its original 10:7 aspect ratio

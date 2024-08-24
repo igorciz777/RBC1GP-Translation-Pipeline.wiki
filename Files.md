@@ -346,8 +346,10 @@ You can use ffprobe (included with ffmpeg) to compare the original with our conv
 **Important** In order to stop the game from crashing after playing the cutscene to the end, we need to match the file size of the original .m2v and add two missing bytes. If your modified file is bigger in size after converting it with ffmpeg, try to reduce its duration by few miliseconds, using the `-t` parameter in ffmpeg
 
 Note: this is rare and here in C1GP only for two specific videos (PRG11 and PRG13)
+
 The multiplexed PSS file can sometimes have a different footer than the original, you will need to trim it and copy the contents from the original just like with the m2v file
-Why is it like this only for two videos? why not also prg12? no idea lol
+
+Why is it like this only for two videos? why not PRG12 also? no idea lol
 
 Open both the unmodified and modified .m2v files in a hex editor of your choice and scroll to the bottom of both files.
 

@@ -115,7 +115,7 @@ Known files of this type are:
 | ---- | ----------- |
 | `00000210.bin` | Rival data (their profile bio, dialog) |
 | `00000211.bin` | Special Events data (Name of the event, requirements, pay) |
-| `00000212.bin` | Some sort of nicknames, have not found them ingame yet |
+| `00000212.bin` | B.A.D. nicknames |
 | `00000225.bin` | Songs names (All in ASCII, unrelated to translation) |
 
 ~~For rivals and events i developed a [python tool](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/wiki/Tools#python-rbc1gp-string-editor) that can easily allow you to edit the text. The tool is inside the [RBC1GP String Editor folder](https://github.com/igorciz777/RBC1GP-Translation-Pipeline/tree/main/RBC1GP-String-Editor)~~

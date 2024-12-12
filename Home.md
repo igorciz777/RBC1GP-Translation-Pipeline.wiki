@@ -1,3 +1,6 @@
+> [!WARNING]  
+> I will stop updating the wiki as it's probably useless anyway, use the discussion tab if you need to know about something that is not listed here.
+
 ## RACING BATTLE -C1 GRAND PRIX- Translation Pipeline
 Pipeline for translating the game RACING BATTLE -C1 GRAND PRIX- for the PlayStation 2.
 
